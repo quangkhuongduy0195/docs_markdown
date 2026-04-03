@@ -25,3 +25,28 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* --- OVERRIDE TAILWIND PROSE CHO KHỐI CODE & ASCII ART --- */
+.prose pre {
+  /* Ép buộc dùng Font Mono gốc của hệ điều hành, đảm bảo box-drawing character chuẩn từng Pixel */
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+  /* Thu hẹp khoảng cách măng-sét để các pipe dọc (│) dính nối liền nhau */
+  line-height: 1.15 !important; 
+  white-space: pre !important; 
+  overflow-x: auto !important;
+}
+
+/* --- LÀM ĐẸP CHỈ CHO CODE INLINE --- */
+.prose :not(pre) > code {
+  color: #db2777; /* text-pink-600 */
+  background-color: #f3f4f6; /* bg-gray-100 */
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+.dark .prose :not(pre) > code {
+  color: #f472b6; /* text-pink-400 */
+  background-color: #1f2937; /* bg-gray-800 */
+}
